@@ -8,10 +8,16 @@
     "start": "next start",
     "lint": "eslint"
   },
+  "keywords": [],
+  "author": "Guobadia Faithful Andre",
+  "license": "MIT",
+  "description": "A web app converter that shifts Excel sheets to JSON or SQL format. ",
   "dependencies": {
+    "@heroicons/react": "^2.2.0",
     "next": "16.1.1",
     "react": "19.2.3",
-    "react-dom": "19.2.3"
+    "react-dom": "19.2.3",
+    "xlsx": "^0.18.5"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

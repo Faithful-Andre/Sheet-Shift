@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+|| SheetShiftSheetShift is a lightweight, client-side web utility designed to bridge the gap between spreadsheets and development-ready data. It converts CSV and XLSX files into JSON or SQL formats instantly.The core philosophy of SheetShift is privacy and speed: your data never leaves your browser. No backend, no server uploads, no privacy concerns.
 
-## Getting Started
+|| Features
+Zero Server Latency: Processing happens entirely in the browser using SheetJS.
+Drag & Drop: Intuitive file upload interface.
+Multi-Sheet Support: Seamlessly toggle between different sheets in an .xlsx workbook.
+Live Preview: Inspect your converted data before hitting the download button.
+Format Flexibility: \* JSON: Clean object-based output.
+--------------------\* SQL: Generates CREATE TABLE and INSERT INTO statements.
+Auto-Reparsing: Switching sheets or formats updates the preview in real-time.
 
-First, run the development server:
+|| Supported Conversions
+Input Format----------------Output Format---------------Ideal Use Case
+.csv------------------------JSON, SQL-------------------Quick data migrations & API mocking.
+.xlsx-----------------------JSON, SQL-------------------Handling complex enterprise workbooks.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+|| Getting Started
+Prerequisites
+. Node.js (Latest LTS recommended)
+. npm or yarn
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Installation
+Clone the repository: git clone https://github.com/Faithful-Andre/sheetshift.git
+cd sheetshift
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Install dependencies: npm install
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Run the development server: npm run dev
 
-## Learn More
+Open in browser: Visit http://localhost:3000 to see the app in action.
 
-To learn more about Next.js, take a look at the following resources:
+|| How It Works
+Upload: Click the upload area or drag your .csv or .xlsx file into the zone.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Configure:
+. Select your target output (JSON or SQL).
+. If using an Excel file with multiple sheets, use the dropdown menu to select the specific sheet you need.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Convert: The app parses the data immediately.
 
-## Deploy on Vercel
+Review: Use the scrollable preview window to verify the data structure.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Download: Click Download to save your new file.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+|| Project Structure
+Plaintextapp/
+└─ page.tsx-------# Core logic: Parsing, state management, and UI
+public/-----------# Static assets
+components/-------# (Optional) Future UI components
+
+|| Current LimitationsTo keep the project lightweight and educational, the following limitations currently apply:
+. Basic CSV Parsing: Does not currently support complex escaped values or quoted commas.
+
+Static SQL Types: SQL generation defaults to VARCHAR(255) for all columns.
+
+No File Size Caps: Large files (e.g., 50MB+) may cause browser performance lag.
+
+|| Future Roadmap
+[ ] Advanced CSV parsing (quoted value support).
+[ ] Intelligent column type detection for SQL (INT, BOOLEAN, etc.).
+[ ] Custom table name inputs for SQL generation.
+[ ] Bulk download for multi-sheet workbooks.
+
+|| License
+Distributed under the MIT License. See LICENSE for more information.
